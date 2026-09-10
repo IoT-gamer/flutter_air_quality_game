@@ -263,14 +263,24 @@ class _BleScannerScreenState extends State<BleScannerScreen> {
                 const SizedBox(height: 16),
 
                 // --- ACTIONS ---
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                Wrap(
+                  alignment: WrapAlignment.spaceEvenly,
+                  spacing: 8.0,
+                  runSpacing: 8.0,
                   children: [
                     ElevatedButton.icon(
                       icon: const Icon(Icons.access_time),
                       label: const Text('Sync Time'),
                       onPressed: () async {
                         final (success, msg) = await cubit.syncTime();
+                        _showSnackBar(context, msg, !success);
+                      },
+                    ),
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.air),
+                      label: const Text('Clean Fan'),
+                      onPressed: () async {
+                        final (success, msg) = await cubit.triggerFanCleaning();
                         _showSnackBar(context, msg, !success);
                       },
                     ),

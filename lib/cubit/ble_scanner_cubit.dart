@@ -301,6 +301,19 @@ class BleScannerCubit extends Cubit<BleScannerState> {
     }
   }
 
+  // --- SENSOR MAINTENANCE ---
+  Future<(bool, String)> triggerFanCleaning() async {
+    if (_commandCharacteristic == null) return (false, "Not connected");
+
+    try {
+      final cmd = "CLEAN_FAN";
+      await _commandCharacteristic!.write(cmd.codeUnits, withoutResponse: true);
+      return (true, "Fan cleaning triggered successfully.");
+    } catch (e) {
+      return (false, "Command Error: $e");
+    }
+  }
+
   // --- FILE STREAMING ---
   void _handleDataChunk(List<int> chunk) {
     _dataBuffer.addAll(chunk);

@@ -15,6 +15,7 @@ But it's not just an environmental dashboard—it's an interactive survival game
 * **Historical Data Logging:** Requests daily `.txt` log files directly from the Pico using BLE commands (e.g., `GET:YYYY-MM-DD.txt`).
 * **Interactive Charts:** Parses raw log data and plots particulate matter, gases, and environmental trends using `fl_chart`.
 * **RTC Time Synchronization:** Automatically pushes the mobile device's current date and time to the Pico's Real-Time Clock upon connection to ensure accurate logging.
+* **Sensor Maintenance:** Triggers the SEN66 internal fan cleaning procedure remotely via BLE command.
 * **Threat Guide:** An educational UI detailing the health effects of different airborne pollutants.
 
 ## Hardware Requirements
