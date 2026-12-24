@@ -26,7 +26,7 @@ But it's not just an environmental dashboard—it's an interactive survival game
 
 ## Software Stack
 
-* **Framework:** Flutter 
+* **Framework:** Flutter (Dart SDK >= 3.14.3)
 * **Bluetooth:** `flutter_blue_plus` for BLE scanning and characteristic subscriptions.
 * **Game Engine:** `flame`, `flame_bloc`, and `flame_audio` for rendering, interactive logic, and optimized audio pools.
 * **State Management:** `flutter_bloc` (Cubit pattern).
